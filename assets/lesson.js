@@ -42,7 +42,14 @@
 <div class="chips"><span class="st">${S(st)} · ${C.stages[st - 1].name}</span><span>第 ${L.id} 课</span><span>80 分钟</span>${meta.merged ? "<span>合并课</span>" : ""}</div>
 <h1 class="h1">${L.name}</h1>
 <div class="outcome"><small>学完能做到什么</small><p>${L.outcome}</p></div>
-<div class="from"><span class="small">对照${L.kidTitle}</span>${kidsLinks}</div></div></section>`;
+<div class="from"><span class="small">对照${L.kidTitle}</span>${kidsLinks}</div>
+${termsRow()}</div></section>`;
+  /* 本课涉及的术语（来自附录 · 术语手册） */
+  function termsRow() {
+    if (!window.GLOSSARY) return "";
+    const ts = GLOSSARY.terms.filter(t => t.ls.includes(L.id));
+    return ts.length ? `<div class="lterms"><span>本课术语</span>${ts.map(t => `<a href="../glossary.html#${t.id}">${t.t}</a>`).join("")}</div>` : "";
+  }
 
   h += `<section class="band tight"><div class="w"><p class="statement sm rv">${L.why}</p></div></section>`;
 

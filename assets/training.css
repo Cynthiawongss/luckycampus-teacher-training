@@ -268,6 +268,49 @@ a.tile:hover{text-decoration:none}
 .pager a:hover{box-shadow:0 8px 28px rgba(0,0,0,.08)}
 .lnote{max-width:780px;margin:28px auto 0;font-size:13px;color:var(--mute);text-align:center}
 
+/* 术语手册 */
+.gl-bar{position:sticky;top:52px;z-index:40;background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.gl-bar .in{max-width:1180px;margin:0 auto;padding:10px 22px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.gl-search{flex:1 1 320px;display:flex;align-items:center;gap:8px;background:var(--alt);border-radius:12px;padding:0 14px;height:44px}
+.gl-search svg{width:18px;height:18px;color:var(--mute);flex:none}
+.gl-search input{flex:1;min-width:0;border:0;background:transparent;font:16px var(--font);color:var(--text);outline:none;height:100%}
+.gl-search:focus-within{box-shadow:0 0 0 3px rgba(0,113,227,.25)}
+.gl-seg{display:flex;background:var(--alt);border-radius:12px;padding:3px}
+.gl-seg button{border:0;background:transparent;font:500 14px var(--font);color:var(--soft);padding:0 16px;height:38px;border-radius:9px;cursor:pointer}
+.gl-seg button.on{background:#fff;color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.gl-seg button:focus-visible,.gl-jump a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.gl-jump{padding-bottom:10px!important;padding-top:8px!important;overflow-x:auto;flex-wrap:nowrap!important;gap:6px!important;scrollbar-width:none}
+.gl-jump::-webkit-scrollbar{display:none}
+.gl-jump a{flex:none;font-size:13px;color:var(--soft);padding:5px 12px;border-radius:999px;background:rgba(0,0,0,.04)}
+.gl-jump a:hover{background:rgba(0,0,0,.08);color:var(--text);text-decoration:none}
+.gl-grp{scroll-margin-top:160px}
+.gl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.gl-card{padding:30px 30px 22px;display:flex;flex-direction:column;scroll-margin-top:170px}
+.gl-card:target{box-shadow:0 0 0 3px var(--blue)}
+.gl-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gl-top h3{font-size:clamp(22px,2.4vw,28px);font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.gl-must,.gl-more{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
+.gl-must{background:var(--text);color:#fff}
+.gl-more{background:rgba(0,0,0,.06);color:var(--soft)}
+.gl-en{font-size:13px;color:var(--mute);margin-top:4px}
+.gl-one{font-size:18px;line-height:1.5;font-weight:600;margin-top:14px}
+.gl-sec{margin-top:16px}
+.gl-sec b{display:block;font-size:13px;font-weight:600;color:var(--s1d);margin-bottom:4px}
+.gl-sec.tip b{color:#0071e3}
+.gl-sec p{font-size:15.5px;line-height:1.7;color:var(--body)}
+.gl-foot{margin-top:auto;padding-top:18px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.gl-foot .small{margin-right:4px}
+.gl-l{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.05);color:var(--text)}
+.gl-l:hover{background:var(--text);color:#fff;text-decoration:none}
+.gl-l.all{color:var(--soft)}
+.gl-link{margin-left:auto;font-size:13px;color:var(--mute);padding:4px 8px;border-radius:8px}
+.gl-link:hover{background:rgba(0,0,0,.05);text-decoration:none}
+.lterms{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+.lterms span{font-size:13px;color:var(--mute);align-self:center;margin-right:2px}
+.lterms a{font-size:13.5px;padding:5px 12px;border-radius:999px;background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.lterms a:hover{background:var(--text);color:#fff;text-decoration:none}
+@media (max-width:760px){.gl-grid{grid-template-columns:1fr}.gl-card{padding:26px 22px 18px}.gl-bar{top:52px}.gl-seg{width:100%}.gl-seg button{flex:1}}
+
 footer{background:var(--alt);padding:28px 0 48px;font-size:12px;color:var(--mute);line-height:1.7}
 footer .w{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;gap:6px 18px}
 footer a{color:var(--soft)}
@@ -312,3 +355,5 @@ footer a{color:var(--soft)}
  .pager .nx{text-align:left}
  .tbl{font-size:14px}
 }
+.entry.e3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1000px){.entry.e3{grid-template-columns:1fr}}

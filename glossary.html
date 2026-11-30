@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>术语手册 · 教师 AI 培训课程</title>
+<link rel="stylesheet" href="assets/training.css?v=4">
+</head>
+<body class="st1">
+<div id="app"></div>
+<script src="assets/course.js?v=4"></script>
+<script src="assets/common.js?v=4"></script>
+<script src="data/glossary.js?v=4"></script>
+<script>
+(function(){
+const G=GLOSSARY,T=G.terms;
+const mustN=T.filter(t=>t.must).length;
+const lessonName=id=>(COURSE.lessons.find(l=>l.id===id)||{}).name||"";
+const chip=id=>id==="全部"?`<span class="gl-l all">各课通用</span>`:`<a class="gl-l" href="lessons/${id}.html" title="${lessonName(id)}">${id}</a>`;
+let h=UI.nav("","terms");
+h+=`<section class="lhero s1" style="padding-bottom:56px"><div class="w">
+<div class="chips"><span class="st">附录</span><span>${COURSE.title}</span></div>
+<h1 class="h1">术语手册。</h1>
+<p class="lede" style="max-width:700px;margin:20px auto 0">课上会遇到的 AI 词汇，每个都讲清三件事：它是什么、它是怎么回事、对老师意味着什么。不占课次，随时查。</p>
+<div class="stats" style="grid-template-columns:repeat(3,1fr);max-width:640px;margin-top:44px">${[[T.length,"个术语"],[mustN,"个必懂"],[G.groups.length,"组"]].map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div></div></section>`;
+
+h+=`<div class="gl-bar"><div class="in">
+<label class="gl-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="搜索术语，例如 token、幻觉、智能体" autocomplete="off" aria-label="搜索术语"></label>
+<div class="gl-seg" role="group" aria-label="筛选">${[["all","全部"],["must","必懂"],["more","了解"]].map((f,i)=>`<button data-f="${f[0]}" class="${i?"":"on"}">${f[1]}</button>`).join("")}</div>
+</div><div class="in gl-jump">${G.groups.map((g,i)=>`<a href="#g-${g.id}">0${i+1} ${g.name}</a>`).join("")}</div></div>`;
+
+h+=`<main id="list">`;
+G.groups.forEach((g,gi)=>{
+ const items=T.filter(t=>t.g===g.id);
+ h+=`<section class="band ${gi%2?"alt":""} gl-grp" id="g-${g.id}"><div class="wide">
+<div class="head left"><div class="eyebrow">0${gi+1} · ${items.length} 个</div><h2 class="h2" style="margin-top:6px">${g.name}</h2><p class="lede" style="margin-top:8px">${g.sub}</p></div>
+<div class="gl-grid">${items.map(t=>`<article class="tile gl-card" id="${t.id}" data-must="${t.must?1:0}">
+<div class="gl-top"><h3>${t.t}</h3>${t.must?'<span class="gl-must">必懂</span>':'<span class="gl-more">了解</span>'}</div>
+<div class="gl-en">${t.en}</div>
+<p class="gl-one">${t.one}</p>
+<div class="gl-sec"><b>它是怎么回事</b><p>${t.how}</p></div>
+<div class="gl-sec tip"><b>对老师意味着什么</b><p>${t.tip}</p></div>
+<div class="gl-foot">${t.ls.length?`<span class="small">相关课</span>${t.ls.map(chip).join("")}`:'<span class="small">了解即可，不对应具体课次</span>'}<a class="gl-link" href="#${t.id}" title="复制本词链接" data-id="${t.id}">#</a></div>
+</article>`).join("")}</div></div></section>`;
+});
+h+=`<section class="band gl-empty" id="empty" hidden><div class="w" style="text-align:center"><h2 class="h3">没有找到相关术语</h2><p class="lede" style="margin-top:10px">换个说法试试，或<a href="#" id="clear">清空搜索</a>。</p></div></section></main>`;
+h+=`<section class="band tight alt"><div class="w" style="text-align:center"><p class="small">释义按本课程的用法撰写，讲机制、不涉及具体产品；各产品的数据与隐私规则以机构统一准备的环境说明为准。</p><div style="margin-top:22px"><a class="btn" href="curriculum.html">回到课程体系</a></div></div></section>`;
+h+=UI.footer();
+document.getElementById("app").innerHTML=h;
+
+/* 搜索 + 筛选 */
+const strip=s=>s.replace(/<[^>]+>/g,"").toLowerCase();
+const idx=T.map(t=>({id:t.id,must:!!t.must,text:strip([t.t,t.en,t.one,t.how,t.tip].join(" "))}));
+const q=document.getElementById("q"),cards=[...document.querySelectorAll(".gl-card")],grps=[...document.querySelectorAll(".gl-grp")],empty=document.getElementById("empty");
+let f="all";
+function apply(){
+ const words=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let n=0;
+ idx.forEach((x,i)=>{const ok=(f==="all"||(f==="must")===x.must)&&words.every(w=>x.text.includes(w));cards[i].hidden=!ok;if(ok)n++;});
+ grps.forEach(g=>g.hidden=!g.querySelector(".gl-card:not([hidden])"));
+ empty.hidden=n>0;
+}
+q.addEventListener("input",apply);
+document.querySelectorAll(".gl-seg button").forEach(b=>b.addEventListener("click",()=>{f=b.dataset.f;document.querySelectorAll(".gl-seg button").forEach(x=>x.classList.toggle("on",x===b));apply();}));
+document.getElementById("clear").addEventListener("click",e=>{e.preventDefault();q.value="";apply();q.focus();});
+/* 复制本词链接 */
+document.querySelectorAll(".gl-link").forEach(a=>a.addEventListener("click",()=>{try{navigator.clipboard.writeText(location.href.split("#")[0]+"#"+a.dataset.id).then(()=>{a.textContent="已复制";setTimeout(()=>a.textContent="#",1400);}).catch(()=>{});}catch(e){}}));
+/* 从别处带 #术语 进来时，确保它可见 */
+/* 页面由脚本生成，浏览器自带的锚点跳转发生在卡片出现之前，所以这里手动跳一次 */
+function reveal(){const id=decodeURIComponent(location.hash.slice(1));const el=id&&document.getElementById(id);if(!el)return;
+ if(el.classList.contains("gl-card")&&el.hidden){q.value="";f="all";document.querySelectorAll(".gl-seg button").forEach((x,i)=>x.classList.toggle("on",i===0));apply();}
+ el.classList.add("in");
+ const bar=document.querySelector(".gl-bar").getBoundingClientRect().bottom;
+ window.scrollTo({top:el.getBoundingClientRect().top+scrollY-bar-16,behavior:"instant"});}
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+addEventListener("hashchange",reveal);reveal();addEventListener("load",reveal);
+UI.boot();
+})();
+</script>
+</body>
+</html>

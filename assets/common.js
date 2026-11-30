@@ -13,7 +13,7 @@ window.UI = (function () {
   const ruleIcons = [I.shield, I.check, I.pause, I.key, I.screen];
 
   function nav(root, active) {
-    const L = [["首页", "index.html", "home"], ["课程体系", "curriculum.html", "cur"], ["十四课", "index.html#lessons", "ls"]];
+    const L = [["首页", "index.html", "home"], ["课程体系", "curriculum.html", "cur"], ["十四课", "index.html#lessons", "ls"], ["术语手册", "glossary.html", "terms"]];
     return `<nav class="nav" id="nav"><div class="in"><a class="brand" href="${root}index.html">教师 AI 培训</a>
 <div class="links">${L.map(x => `<a class="${x[2] === active ? "on" : ""}${x[2] === "cur" ? " keep" : ""}" href="${root}${x[1]}">${x[0]}</a>`).join("")}<a class="cta" href="${root}lessons/T01.html">从 T01 开始</a></div></div></nav>`;
   }
