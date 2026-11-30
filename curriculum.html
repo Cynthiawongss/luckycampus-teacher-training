@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>课程体系 · 教师 AI 培训课程</title>
+<link rel="stylesheet" href="assets/training.css?v=3">
+</head>
+<body>
+<div id="app"></div>
+<script src="assets/course.js?v=3"></script>
+<script src="assets/common.js?v=3"></script>
+<script>
+(function(){
+const C=COURSE,S=STAGE_LABEL;
+let h=UI.nav("","cur");
+h+=`<section class="lhero s1" style="padding-bottom:64px"><div class="w">
+<div class="chips"><span class="st">课程体系</span><span>${C.version}</span></div>
+<h1 class="h1">一份写给老师的<br><span class="grad">AI 培训课程。</span></h1>
+<p class="lede" style="max-width:720px;margin:22px auto 0">${C.tagline}</p>
+<div class="toc">${[["positioning","定位与使用说明"],["structure","三个阶段"],["overview","课程总览"],["merges","删并说明"],["rules","通用规范"],["map24","24 课对照表"],["approved","已审定"]].map(t=>`<a href="#${t[0]}">${t[1]}</a>`).join("")}</div></div></section>`;
+
+/* 定位与使用说明 */
+h+=`<section class="band tight" id="positioning"><div class="w">
+<div class="head left rv"><div class="eyebrow" style="color:var(--s1d)">01</div><h2 class="h2" style="margin-top:6px">定位与使用说明</h2></div>
+${C.positioning.map((p,i)=>`<p class="statement sm rv" style="margin-top:${i?18:0}px">${i===1?`<span class="dim">${p}</span>`:p}</p>`).join("")}
+<div class="usage rv" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr))">${C.usage.map((u,i)=>`<div><b>0${i+1}</b>${u}</div>`).join("")}</div></div></section>`;
+
+/* 阶段 + 贯穿线 */
+h+=`<section class="band alt" id="structure"><div class="wide">
+<div class="head rv"><div class="eyebrow" style="color:var(--s1d)">02</div><h2 class="h2" style="margin-top:6px">三个阶段</h2><p class="lede">阶段一会用、会判断；阶段二做出能用的材料；阶段三讲清楚、展示、收束。</p></div>
+<div class="stages">${C.stages.map(s=>`<div class="tile stage s${s.id} rv"><div class="num">0${s.id}</div><div class="rng">${S(s.id)} · ${s.range}</div><h3 class="h3">${s.name}</h3><p>${s.desc}</p>
+<div class="ls">${C.lessons.filter(l=>l.stage===s.id).map(l=>`<a href="lessons/${l.id}.html">${l.id}</a>`).join("")}</div></div>`).join("")}</div>
+<div class="tile rv s1" style="margin-top:20px;padding:30px 30px 26px"><div class="eyebrow" style="font-size:15px;margin-bottom:6px">个人项目贯穿线 · 每位老师一件作品</div>
+<div class="thread">${C.thread.map(t=>`<div><b>${t.id}</b><span>${t.t}</span></div>`).join("")}</div></div></div></section>`;
+
+/* 总览表 */
+let rows="",last=0;
+C.lessons.forEach(l=>{if(l.stage!==last){last=l.stage;rows+=`<tr class="grp s${l.stage}"><td colspan="4">${S(l.stage)} · ${C.stages[l.stage-1].name}</td></tr>`;}
+ rows+=`<tr class="s${l.stage}"><td class="id"><a href="lessons/${l.id}.html">${l.id}</a></td><td><a href="lessons/${l.id}.html" style="color:var(--text);font-weight:600">${l.name}</a>${l.merged?'<span class="tag-m">合并课</span>':""}</td><td class="dim">${l.focus}</td><td class="dim" style="white-space:nowrap">学员第 ${l.kid} 课</td></tr>`;});
+h+=`<section class="band" id="overview"><div class="wide">
+<div class="head rv"><div class="eyebrow" style="color:var(--s1d)">03</div><h2 class="h2" style="margin-top:6px">课程总览 · 14 课</h2><p class="lede">每课 80 分钟。点课名进入该课。</p></div>
+<div class="tbl-wrap rv"><table class="tbl"><thead><tr><th>课次</th><th>课名</th><th>当堂重点</th><th>对照学员课</th></tr></thead><tbody>${rows}</tbody></table></div></div></section>`;
+
+/* 删并 */
+const M=C.merges;
+h+=`<section class="band alt" id="merges"><div class="wide">
+<div class="head rv"><div class="eyebrow" style="color:var(--s1d)">04</div><h2 class="h2" style="margin-top:6px">删并说明</h2><p class="lede">对照学员 20 课：删去 2 课，合并 7 课为 3 课，共 14 课。</p></div>
+<h3 class="h3 rv" style="margin-bottom:16px">删去的课</h3>
+<div class="cols2">${M.removed.map(x=>`<div class="tile mini rv"><div class="k">删去</div><b>${x.h}</b><p>${x.p}</p></div>`).join("")}</div>
+<h3 class="h3 rv" style="margin:40px 0 16px">合并的课</h3>
+<div class="cols3">${M.merged.map(x=>`<div class="tile mini rv"><div class="k" style="color:var(--s2d)">合并</div><b>${x.h}</b><p>${x.p}</p></div>`).join("")}</div>
+<h3 class="h3 rv" style="margin:40px 0 16px">未单列、改作练习场景的内容</h3>
+<div class="tile mini rv"><p style="font-size:16px;color:var(--body)">${M.folded}</p></div></div></section>`;
+
+/* 规范 */
+h+=`<section class="band" id="rules"><div class="w">
+<div class="head left rv"><div class="eyebrow" style="color:var(--s1d)">05</div><h2 class="h2" style="margin-top:6px">通用规范</h2><p class="lede">各课均须遵守。</p></div>
+${C.rules.map(g=>`<div class="rgroup rv"><h3>${g.group}</h3><ol class="rlist">${g.items.map(i=>`<li>${i}</li>`).join("")}</ol></div>`).join("")}</div></section>`;
+
+/* 24 课对照 */
+h+=`<section class="band alt" id="map24"><div class="wide">
+<div class="head rv"><div class="eyebrow" style="color:var(--s1d)">06</div><h2 class="h2" style="margin-top:6px">与原 24 课大纲的对照</h2><p class="lede">原大纲保留在白板左侧分区，不另做 24 课版本；原模块名称若含具体工具或产品名，此处改用中性表述。</p></div>
+<div class="tbl-wrap rv"><table class="tbl"><thead><tr><th>原课次</th><th>原课名（中性表述）</th><th>本课程对应</th><th>处理方式</th></tr></thead><tbody>
+${C.map24.map(r=>`<tr><td class="id" style="color:var(--mute)">${r[0]}</td><td>${r[1]}</td><td style="font-weight:600;white-space:nowrap">${r[2].replace(/T\d\d/g,m=>`<a href="lessons/${m}.html">${m}</a>`)}</td><td class="dim">${r[3]}</td></tr>`).join("")}
+</tbody></table></div>
+<p class="small rv" style="margin-top:16px">原分区所列的外部课程与文档仍留在原白板分区供查阅；本课程正文不转述外部课程或产品名称。</p></div></section>`;
+
+/* 已审定 */
+h+=`<section class="band" id="approved"><div class="w">
+<div class="head left rv"><div class="eyebrow" style="color:var(--s1d)">07</div><h2 class="h2" style="margin-top:6px">已审定（2026-11-30）</h2></div>
+<ol class="rlist approved rv">${C.approved.map(a=>`<li>${a}</li>`).join("")}</ol>
+<div style="margin-top:48px" class="rv"><a class="btn" href="lessons/T01.html">从第 T01 课开始</a></div></div></section>`;
+h+=UI.footer();
+document.getElementById("app").innerHTML=h;
+UI.boot();
+})();
+</script>
+</body>
+</html>

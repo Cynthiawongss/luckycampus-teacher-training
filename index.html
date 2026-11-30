@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>教师 AI 培训课程 · Lucky Campus</title>
+<meta name="description" content="教老师自己使用人工智能：14 课、每课 80 分钟、三个阶段。">
+<link rel="stylesheet" href="assets/training.css?v=3">
+</head>
+<body>
+<div id="app"></div>
+<script src="assets/course.js?v=3"></script>
+<script src="assets/common.js?v=3"></script>
+<script>
+(function(){
+const C=COURSE,S=STAGE_LABEL;
+let h=UI.nav("","home");
+h+=`<section class="hero w"><div class="eyebrow" style="color:var(--s1d)">${C.title} · v1</div>
+<h1 class="display">老师自己，<br><span class="grad">先学会用 AI。</span></h1>
+<p class="lede">在备课、出题、做课件、评作品和家校沟通里，判断什么能交给 AI、把需求写清楚、亲自验收结果。</p>
+<div class="acts"><a class="btn" href="lessons/T01.html">从第 T01 课开始</a><a class="more" href="curriculum.html">查看课程体系</a></div>
+<div class="stats">${[["14","节课"],["80","分钟一课"],["3","个阶段"],["三档","评价，不设分数"]].map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div></section>`;
+
+h+=`<section class="band" id="overview"><div class="w">
+<p class="statement rv">这门课的学员是老师本人。<span class="dim">它不是教学生的教案，也不教电脑入门和打字——默认你已经会用电脑。</span>目标只有一个：让 AI 在你自己的工作里真正帮上忙。<span class="dim">而你始终是那个验收的人。</span></p>
+<div class="entry" style="margin-top:56px">
+<a class="tile tap rv" href="curriculum.html"><div class="eyebrow" style="color:var(--s1d)">课程体系</div><h3 class="h3">定位、规范、14 课总览与对照表</h3><p>使用说明、删并说明、通用规范、与原 24 课大纲的对应关系，以及已审定的决定。</p><span class="more">打开课程体系</span></a>
+<a class="tile tap rv" href="lessons/T01.html"><div class="eyebrow" style="color:#0071e3">每课内容</div><h3 class="h3">每课都是同一套结构</h3><p>学完能做到什么 · 课前准备 · 时长分配 · 讲解要点 · 现场示范 · 老师动手练习 · 常见卡点 · 作品与验收 · AI 使用规范。</p><span class="more">从 T01 开始读</span></a>
+</div></div></section>`;
+
+h+=`<section class="band alt" id="stages"><div class="wide">
+<div class="head rv"><h2 class="h2">三个阶段，一件作品。</h2><p class="lede">T04 定下的个人项目，会一路做到 T14 的结业展示。</p></div>
+<div class="stages">${C.stages.map(s=>`<div class="tile stage s${s.id} rv"><div class="num">0${s.id}</div><div class="rng">${S(s.id)} · ${s.range}</div><h3 class="h3">${s.name}</h3><p>${s.desc}</p>
+<div class="ls">${C.lessons.filter(l=>l.stage===s.id).map(l=>`<a href="lessons/${l.id}.html">${l.id}</a>`).join("")}</div></div>`).join("")}</div>
+<div class="tile rv s1" style="margin-top:20px;padding:30px 30px 26px"><div class="eyebrow" style="font-size:15px;margin-bottom:6px">个人项目贯穿线</div>
+<div class="thread">${C.thread.map(t=>`<div><b>${t.id}</b><span>${t.t}</span></div>`).join("")}</div></div></div></section>`;
+
+h+=`<section class="band" id="lessons"><div class="wide">
+<div class="head rv"><h2 class="h2">14 节课。每节 80 分钟。</h2><p class="lede">每一课都对应一节学员课；三节是合并课。</p></div>
+<div class="bento">${C.lessons.map(l=>l.id==="T01"
+ ?`<a class="tile lt big tap rv s1" href="lessons/T01.html"><div><div class="id">${l.id} · ${S(l.stage)}</div><h4><span class="grad">${l.name}</span></h4><p>${l.focus}</p></div><div class="go">打开这一课 ›</div></a>`
+ :`<a class="tile lt tap rv s${l.stage}${l.id==="T14"?" end":""}" href="lessons/${l.id}.html"><div class="id">${l.id}${l.merged?'<span class="tag-m">合并课</span>':""}</div><h4>${l.name}</h4><p>${l.focus}</p><div class="kid">对照学员第 ${l.kid} 课</div></a>`).join("")}</div></div></section>`;
+
+h+=`<section class="band alt" id="rules"><div class="wide">
+<div class="head rv"><h2 class="h2">每一课都守的五条线。</h2><p class="lede"><a class="more" href="curriculum.html#rules">完整通用规范</a></p></div>
+<div class="rules5">${C.rulesShort.map((r,i)=>`<div class="tile rule rv">${UI.ruleIcons[i]}<b>${r.h}</b><p>${r.p}</p></div>`).join("")}</div></div></section>`;
+h+=UI.footer();
+document.getElementById("app").innerHTML=h;
+UI.boot();
+})();
+</script>
+</body>
+</html>
