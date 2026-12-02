@@ -1,8 +1,8 @@
 /* 教师 AI 培训课程 v1 · 课程级数据（首页、课程体系页、每课页共用）
    来源：FigJam「教师 AI 培训课程 v1」（已审定，2026-11-30）。改课程结构只改这里。
    规范：不出现真实学生信息；不写工具品牌、部署位置、登录信息；结业只做本地展示。 */
-window.KIDS_BASE = "https://siliconlabcn-lab.github.io/luckycampus-basic-course/";
-window.GUIDE_BASE = "https://siliconlabcn-lab.github.io/luckycampus-teacher-guide/";
+window.KIDS_BASE = "https://cynthiawongss.github.io/luckycampus-basic-course/";
+window.GUIDE_BASE = "https://cynthiawongss.github.io/luckycampus-teacher-guide/";
 
 window.COURSE = {
   title: "教师 AI 培训课程",

@@ -3,9 +3,9 @@
 教老师自己使用人工智能：教师是学员，不是给学生上课的教案。14 课，每课 80 分钟，三个阶段。
 内容来源：FigJam「教师 AI 培训课程 v1」（已审定 2026-11-30）。
 
-在线地址：https://siliconlabcn-lab.github.io/luckycampus-teacher-training/
+在线地址：https://cynthiawongss.github.io/luckycampus-teacher-training/
 
-与它配套、但是另一套产品的：学员课件 [luckycampus-basic-course](https://siliconlabcn-lab.github.io/luckycampus-basic-course/)，以及教老师怎么给孩子上课的授课手册 [luckycampus-teacher-guide](https://siliconlabcn-lab.github.io/luckycampus-teacher-guide/)。
+与它配套、但是另一套产品的：学员课件 [luckycampus-basic-course](https://cynthiawongss.github.io/luckycampus-basic-course/)，以及教老师怎么给孩子上课的授课手册 [luckycampus-teacher-guide](https://cynthiawongss.github.io/luckycampus-teacher-guide/)。
 
 ## 目录结构
 
